@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final Grupo 407 - CECYTEM</title>
+    <style>
+        /* ESTILOS GENERALES CLAROS Y ACADÉMICOS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #f7fafc;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        /* HOJAS DE IMPRESIÓN RECTANGULARES DE COLOR CLARO */
+        .page {
+            width: 21cm;
+            min-height: 29.7cm;
+            padding: 2.5cm 3cm;
+            margin: 2cm auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            page-break-after: always;
+            position: relative;
+        }
+
+        /* DISEÑO DE PORTADA */
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 24.7cm;
+            text-align: center;
+        }
+        .school-header h1 {
+            font-size: 22px;
+            color: #1a365d;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .school-header h2 {
+            font-size: 18px;
+            color: #4a5568;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+        .school-header .divider {
+            height: 2px;
+            background: linear-gradient(to right, #2b6cb0, #4299e1, #2b6cb0);
+            margin: 15px 0;
+        }
+        .school-header .sub-info {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .project-section {
+            margin: 4cm 0;
+        }
+        .project-section .type {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #718096;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .project-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .project-subtitle {
+            font-size: 19px;
+            color: #4a5568;
+            font-style: italic;
+        }
+        .team-container {
+            text-align: left;
+            background-color: #f8fafc;
+            border-left: 5px solid #2b6cb0;
+            padding: 22px;
+            border-radius: 0 4px 4px 0;
+        }
+        .team-container p {
+            margin-bottom: 12px;
+            font-weight: bold;
+            color: #1a365d;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            list-style: none;
+        }
+        .team-grid li {
+            font-size: 15px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+        .cover-footer {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* TEXTO DEL REPORTE */
+        h2.section-heading {
+            font-size: 20px;
+            color: #1a365d;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        h3.subsection-heading {
+            font-size: 16px;
+            color: #2b6cb0;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        p.content-text {
+            font-size: 15px;
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #4a5568;
+        }
+        ul.list-style {
+            margin-left: 22px;
+            margin-bottom: 15px;
+        }
+        ul.list-style li {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+
+        /* TABLA DE ROLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* BLOQUES DE PROGRAMACIÓN (SQL) */
+        pre {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3182ce;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            color: #2d3748;
+            margin: 20px 0;
+        }
+
+        /* SECCIÓN DE DIAGRAMAS */
+        .graphic-wrapper {
+            text-align: center;
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px solid #edf2f7;
+            background-color: #fcfcfc;
+            border-radius: 6px;
+        }
+        .graphic-wrapper img {
+            max-width: 100%;
+            height: auto;
+            max-height: 8.5cm;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        .graphic-title {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* CONFIGURACIÓN DE SALIDA DE IMPRESORA */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                border: none;
+                padding: 2cm;
+                width: 100%;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <div class="cover">
+            <div class="school-header">
+                <h1>Colegio de Estudios Científicos y Tecnológicos</h1>
+                <h1>del Estado de México (CECYTEM)</h1>
+                <h2>Plantel Xonacatlán</h2>
+                <div class="divider"></div>
+                <div class="sub-info">Módulo: Desarrolla e Implementa Sistemas de Información con Bases de Datos Relacionales</div>
+            </div>
+            
+            <div class="project-section">
+                <div class="type">PROYECTO INTEGRADOR DE FIN DE CURSOS</div>
+                <div class="project-title">"NutriSystem 407"</div>
+                <div class="project-subtitle">Sistema Integral de Gestión Nutricional y Seguimiento Clínico</div>
+            </div>
+
+            <div class="team-container">
+                <p><strong>Grupo:</strong> 407 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Integrantes del Equipo:</strong></p>
+                <ul class="team-grid">
+                    <li>Jonathan Alberto González Reyes</li>
+                    <li>Jesús Alejandro Linas</li>
+                    <li>Jonatan Lazcano Peña</li>
+                    <li>Jesús Corral</li>
+                    <li>Mailyn Alvarez Ordóñez</li>
+                    <li>Gonzalo Mondragón Arriaga</li>
+                </ul>
+            </div>
+
+            <div class="cover-footer">
+                Estado de México, Mayo de 2026
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+        <h2 class="section-heading">1. Nombre del Proyecto</h2>
+        <p class="content-text"><strong>NutriSystem 407:</strong> Sistema Integral de Gestión Nutricional y Seguimiento Clínico.</p>
+
+        <h2 class="section-heading">2. Descripción</h2>
+        <p class="content-text">El proyecto consiste en el diseño, estructuración y desarrollo de un ecosistema multiplataforma enfocado al control asistido, automatización de planes alimenticios y monitoreo antropométrico de pacientes dentro de entornos de acondicionamiento físico o salud clínica.</p>
+        <p class="content-text">El software se distingue por implementar una arquitectura híbrida de base de datos. Dispone de un <strong>núcleo relacional</strong> para asegurar la integridad transaccional de los usuarios, planes fijos asignados y variaciones periódicas de peso. Asimismo, incorpora un <strong>componente no relacional (NoSQL)</strong> basado en colecciones documentales flexibles que facilitan la manipulación de arreglos dinámicos complejos, tales como los cuestionarios clínicos extensos (triajes de salud de longitud variable), el catálogo general de alimentos y las bitácoras diarias de ingesta calórica.</p>
+
+        <h2 class="section-heading">3. Objetivo</h2>
+        <p class="content-text">Diseñar, estructurar e implementar una aplicación informática dotada de un motor de almacenamiento híbrido que faculte a los usuarios para registrar su perfil biométrico, realizar evaluaciones de triaje médico inicial, bitacorizar de forma cronológica sus comidas cotidianas y recibir planes alimenticios personalizados con la finalidad de alcanzar sus objetivos de salud física de manera eficiente y segura.</p>
+    </div>
+
+    <div class="page">
+        <h2 class="section-heading">4. Distribución de Roles</h2>
+        <p class="content-text">Para un correcto desempeño en equipo y cumplimiento de los objetivos técnicos fijados en el curso, los roles y tareas del sistema se distribuyeron de la siguiente manera:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Integrante</th>
+                    <th style="width: 24%;">Rol Asignado</th>
+                    <th style="width: 48%;">Funciones Principales</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Jonathan Alberto González Reyes</strong></td>
+                    <td>Líder de Proyecto / DBA</td>
+                    <td>Coordinación y gestión de entregables del equipo, diseño del modelo Entidad-Relación y estructuración de los esquemas de bases de datos relacionales y documentales.</td>
+                </tr>
+                <tr>
+                    <td><strong>Jesús Alejandro Linas</strong></td>
+                    <td>Desarrollador Back-end</td>
+                    <td>Estructuración de la lógica del lado del servidor, creación de APIs lógicas de comunicación externa y optimización de sentencias lógicas SQL.</td>
+                </tr>
+                <tr>
+                    <td><strong>Jonatan Lazcano Peña</strong></td>
+                    <td>Desarrollador Front-end</td>
+                    <td>Estructuración y diseño del front-end de la aplicación, maquetación del módulo de registro de perfiles y desarrollo estructural del módulo de bitácora diaria.</td>
+                </tr>
+                <tr>
+                    <td><strong>Jesús Corral</strong></td>
+                    <td>Desarrollador Front-end</td>
+                    <td>Implementación de hojas de estilo (CSS) adaptativas, diseño responsivo móvil y renderizado visual dinámico del historial y gráficos de avance de peso.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mailyn Alvarez Ordóñez</strong></td>
+                    <td>Administradora de Datos</td>
+                    <td>Carga e indexación de catálogos base de alimentos, parametrización de rangos del semáforo nutricional y redacción técnica del proyecto.</td>
+                </tr>
+                <tr>
+                    <td><strong>Gonzalo Mondragón Arriaga</strong></td>
+                    <td>Analista / QA (Tester)</td>
+                    <td>Ejecución de pruebas funcionales de caja negra, validación de requerimientos de software, depuración de consultas e instrumentación del manual de usuario.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page">
+        <h2 class="section-heading">5. Análisis (Requerimientos)</h2>
+        
+        <h3 class="subsection-heading">5.1. Requerimientos Funcionales (RF)</h3>
+        <ul class="list-style">
+            <li><strong>RF-01:</strong> El sistema debe permitir el registro de usuarios capturando obligatoriamente nombre, edad, estatura y peso inicial para el cálculo automático del requerimiento calórico óptimo.</li>
+            <li><strong>RF-02:</strong> El software debe contar con un módulo de "Triaje Inicial" estructurado en 3 secciones documentales para evaluar hábitos cotidianos y antecedentes médicos del paciente.</li>
+            <li><strong>RF-03:</strong> El sistema permitirá al usuario registrar cronológicamente los alimentos consumidos en una bitácora temporal enlazada a la fecha en curso.</li>
+            <li><strong>RF-04:</strong> El sistema debe clasificar los alimentos mediante un "Semáforo Nutricional" visual e interactivo y desglosar internamente sus macronutrientes asociados.</li>
+            <li><strong>RF-05:</strong> La plataforma permitirá al administrador asignar un Plan Nutricional y una Dieta específica acorde a las metas personales del usuario (bajar de peso, mantenimiento o hipertrofia).</li>
+            <li><strong>RF-06:</strong> Se debe registrar el progreso físico periódico del usuario, salvaguardando el peso actual y la fecha exacta para mapear líneas de rendimiento.</li>
+        </ul>
+
+        <h3 class="subsection-heading">5.2. Requerimientos No Funcionales (RNF)</h3>
+        <ul class="list-style">
+            <li><strong>RNF-01 Seguridad:</strong> Todos los identificadores únicos y claves primarias (_id, id_usuario) deben autogenerarse mediante tipos de datos indexados y seguros para evitar accesos no autorizados o duplicidades.</li>
+            <li><strong>RNF-02 Rendimiento:</strong> Las consultas de búsqueda de alimentos y el renderizado del consumo diario deben procesarse en un tiempo máximo de 2.0 segundos bajo conexiones estándar.</li>
+            <li><strong>RNF-03 Usabilidad:</strong> La interfaz gráfica de usuario debe ser completamente responsiva, garantizando una visualización óptima tanto en monitores de escritorio como en terminales móviles.</li>
+            <li><strong>RNF-04 Persistencia:</strong> El almacenamiento debe contar con integridad referencial robusta para asegurar que ninguna bitácora o historial de peso quede huérfano si el usuario es modificado.</li>
+        </ul>
+    </div>
+
+    <div class="page">
+        <h2 class="section-heading">6. Diseño (Modelos de Base de Datos)</h2>
+        
+        <h3 class="subsection-heading">6.1. Modelo Entidad-Relación (Relacional)</h3>
+        <p class="content-text">Mapea el comportamiento de las estructuras relacionales de nuestro ecosistema. Define cómo la entidad USUARIO registra su PROGRESO, pertenece a una CATEGORÍA de salud y se le asigna una DIETA vinculada a un PLAN_NUTRICIONAL y un catálogo base de ALIMENTO.</p>
+        
+        <div class="graphic-wrapper">
+            <img src="diagrama1.jpg" alt="Modelo Entidad Relación Relacional del Sistema">
+            <div class="graphic-title">Figura 1: Arquitectura y Modelo Relacional Core del Sistema.</div>
+        </div>
+
+        <h3 class="subsection-heading">6.2. Modelo NoSQL / Colecciones Orientadas a Documentos</h3>
+        <p class="content-text">Representa de forma lógica el almacenamiento en colecciones flexibles para datos que requieren subestructuras complejas, tales como arreglos de objetos embebidos o respuestas de cuestionarios de longitud variable. Se definen las colecciones de USUARIOS (raíz), TRIAJE_INICIAL (respuestas por sección), BITACORA_CONSUMO (arreglo de comidas consumidas) y ALIMENTOS (catálogo general indexado por un _id único).</p>
+        
+        <div class="graphic-wrapper">
+            <img src="diagrama2.jpg" alt="Esquema NoSQL Colecciones Nutritional">
+            <div class="graphic-title">Figura 2: Estructura de Documentos y Subdocumentos de la Colección 'Nutritional'.</div>
+        </div>
+    </div>
+
+    <div class="page">
+        <h2 class="section-heading">7. Programación (Código Base Relacional DDL)</h2>
+        <p class="content-text">A continuación se detalla el script estructurado para la inicialización física del entorno relacional, implementando restricciones lógicas de claves secundarias y cascadas operativas:</p>
+
+<pre>
+CREATE DATABASE sistema_nutricional_407;
+USE sistema_nutricional_407;
+
+-- 1. Tabla Usuario (Núcleo Relacional)
+CREATE TABLE USUARIO (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    edad INT NOT NULL,
+    peso FLOAT NOT NULL
+);
+
+-- 2. Tabla Progreso (Historial Antropométrico)
+CREATE TABLE PROGRESO (
+    id_progreso INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    peso_actual FLOAT NOT NULL,
+    fecha DATE NOT NULL,
+    FOREIGN KEY (id_usuario) REFERENCES USUARIO(id_usuario) 
+    ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 3. Tabla Plan Nutricional
+CREATE TABLE PLAN_NUTRICIONAL (
+    id_plan INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_plan VARCHAR(100) NOT NULL,
+    objetivo TEXT NOT NULL
+);
+</pre>
+    </div>
+
+    <div class="page">
+        <h2 class="section-heading">8. Manual de Usuario</h2>
+        
+        <h3 class="subsection-heading">8.1. Registro Inicial de Datos</h3>
+        <p class="content-text">Al abrir la aplicación por primera vez, el sistema desplegará la pantalla de Registro de Perfil. Complete los campos requeridos: Nombre Completo, Edad, Peso actual y Estatura. Al confirmar, el sistema guardará su registro relacional y creará de manera paralela su documento único de identidad en la base de datos de salud.</p>
+
+        <h3 class="subsection-heading">8.2. Aplicación de Cuestionario (Triaje Médico)</h3>
+        <p class="content-text">Una vez dentro de su perfil, la interfaz bloqueará las funciones avanzadas hasta que complete el "Triaje Inicial". Responda detalladamente las tres secciones de preguntas sobre sus hábitos diarios y antecedentes familiares. Esta información será encapsulada de manera segura en formato JSON para que el especialista asignado defina su nivel de riesgo médico.</p>
+
+        <h3 class="subsection-heading">8.3. Gestión de la Bitácora de Consumo Diario</h3>
+        <p class="content-text">Para llevar el control calórico, diríjase al módulo de "Bitácora". Seleccione el botón "Añadir Alimento", escriba el componente consumido y el sistema buscará de manera automática en el catálogo masivo su tipo de comida y su equivalencia en macronutrientes. La interfaz pintará un indicador de color (Verde, Amarillo, Rojo) basándose en las propiedades del <strong>Semáforo Nutricional</strong> para advertirle sobre excesos calóricos en tiempo real.</p>
+
+        <h3 class="subsection-heading">8.4. Visualización de Historial de Peso y Metas</h3>
+        <p class="content-text">Para auditar sus avances, haga clic en el panel "Progreso". En esta ventana podrá ingresar su peso actual cada semana. El sistema cruzará esta información con el objetivo de su Plan Nutricional asignado y desplegará una gráfica lineal interactiva que le indicará si se encuentra dentro de las métricas idóneas para cumplir su meta de salud de forma exitosa.</p>
+    </div>
+
+</body>
+</html>

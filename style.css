@@ -1,0 +1,253 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --gradient-bg: linear-gradient(135deg, #f0f7f4 0%, #e1edd9 50%, #d2e7cb 100%);
+    --color-primary: #12352a; /* Verde oscuro profundo y elegante */
+    --color-secondary: #10b981; /* Verde esmeralda moderno */
+    --color-accent: #059669;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    
+    /* Configuración refinada de Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --card-shadow: 0 20px 50px -12px rgba(18, 53, 42, 0.08);
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--gradient-bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Esferas flotantes orgánicas de fondo con gradientes sutiles */
+body::before, body::after {
+    content: ""; 
+    position: absolute; 
+    width: 450px; 
+    height: 450px; 
+    border-radius: 50%;
+    filter: blur(90px); 
+    z-index: -1;
+    animation: flotar 16s infinite alternate ease-in-out;
+}
+body::before { 
+    top: -10%; 
+    left: -10%; 
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(255,255,255,0) 70%);
+}
+body::after { 
+    bottom: -10%; 
+    right: -10%; 
+    animation-delay: -8s; 
+    background: radial-gradient(circle, rgba(18, 53, 42, 0.12) 0%, rgba(255,255,255,0) 70%);
+}
+
+@keyframes flotar {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate(50px, 30px) scale(1.08) rotate(15deg); }
+}
+
+/* Contenedor Principal Estilo Cristal Limpio */
+.container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    max-width: 680px;
+    width: 100%;
+    padding: 45px 40px;
+    border-radius: 28px;
+    box-shadow: var(--card-shadow);
+}
+
+h2 { 
+    color: var(--color-primary); 
+    font-size: 28px; 
+    font-weight: 700;
+    text-align: center; 
+    margin-bottom: 10px; 
+    letter-spacing: -0.03em;
+}
+
+.descripcion { 
+    text-align: center; 
+    color: var(--text-muted); 
+    font-size: 14.5px; 
+    margin-bottom: 35px; 
+    line-height: 1.6;
+}
+
+/* Separadores de Sección Elegantes */
+.section-title { 
+    font-size: 13px; 
+    font-weight: 700; 
+    color: var(--color-primary); 
+    margin-top: 30px; 
+    margin-bottom: 20px; 
+    text-transform: uppercase; 
+    letter-spacing: 1.5px; 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.4), rgba(0,0,0,0));
+}
+
+/* ==========================================================================
+   BLOQUES DE PREGUNTAS / TARJETAS DE HISTORIAL
+   ========================================================================== */
+.question-block {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(18, 53, 42, 0.01);
+}
+
+.question-block:hover {
+    background: rgba(255, 255, 255, 0.65);
+    border-color: rgba(16, 185, 129, 0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -5px rgba(18, 53, 42, 0.03);
+}
+
+.question-text { 
+    font-size: 15.5px; 
+    font-weight: 600; 
+    color: var(--color-primary); 
+    margin-bottom: 16px; 
+    letter-spacing: -0.01em;
+}
+
+/* Estilización Fina de Radio Buttons e Items de Opción */
+.option-label { 
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    margin-bottom: 8px; 
+    font-size: 14px; 
+    cursor: pointer; 
+    color: #334155; 
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid transparent;
+}
+
+.option-label:last-child { margin-bottom: 0; }
+
+.option-label:hover {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--color-primary);
+}
+
+/* Resaltado dinámico para inputs seleccionados en navegadores modernos */
+.option-label:has(input:checked) {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.option-label input { 
+    margin-right: 12px; 
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-secondary); 
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   INPUTS Y CAMPOS DE TEXTO
+   ========================================================================== */
+.input-group { 
+    margin-bottom: 24px; 
+    text-align: left; 
+}
+
+.input-group label { 
+    display: block; 
+    font-size: 13.5px; 
+    font-weight: 600; 
+    color: var(--color-primary); 
+    margin-bottom: 8px; 
+}
+
+.input-field { 
+    width: 100%; 
+    padding: 14px 16px; 
+    border-radius: 12px; 
+    border: 1px solid rgba(15, 23, 42, 0.12); 
+    background: rgba(255, 255, 255, 0.7); 
+    font-size: 14.5px; 
+    color: var(--text-main);
+    outline: none; 
+    font-family: inherit;
+}
+
+.input-field:focus { 
+    border-color: var(--color-secondary); 
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.input-field::placeholder {
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   BOTONES PREMIUM (CON SOPORTE COMPATIBLE)
+   ========================================================================== */
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #0d2920 100%);
+    color: #ffffff; 
+    border: none; 
+    padding: 16px 28px; 
+    font-size: 15px; 
+    font-weight: 600; 
+    border-radius: 14px;
+    cursor: pointer; 
+    width: 100%; 
+    margin-top: 25px; 
+    box-shadow: 0 4px 12px rgba(18, 53, 42, 0.15);
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+.btn-submit:hover { 
+    background: linear-gradient(135deg, #164033 0%, #081a14 100%);
+    transform: translateY(-2px); 
+    box-shadow: 0 12px 24px rgba(18, 53, 42, 0.25); 
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(18, 53, 42, 0.15);
+}
